@@ -1,0 +1,48 @@
+# Python 캐시 및 빌드 산출물
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# 가상환경
+.venv/
+venv/
+env/
+
+# 모델 체크포인트 및 가중치 (GitHub 100MB 제한 초과 방지)
+checkpoints/
+checkpoints_*/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+
+# 원본 및 전처리 데이터셋
+strawberry_img_random/
+strawberry_img_tagged/
+dataset_prepared/
+dataset_prepared_*/
+.prepare_incomplete
+
+# 평가 리포트 및 추론 결과 이미지
+reports/
+output.jpg
+result.jpg
+*.xlsx
+
+# Node.js 의존성 (엑셀 리포트 런타임)
+node_modules/
+reporting/node_modules/
+
+# 임시 파일 및 로그
+tmp/
+*.log
+
+# IDE 및 OS 설정 파일
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
