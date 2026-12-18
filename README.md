@@ -1,6 +1,4 @@
-# 🍓 A study of Strawberry Maturity Classification Using Improved Faster R-CNN
-
-### IJIBC (2024) 논문 PyTorch 구현 코드 — Improved Faster R-CNN (MobileNetV3-Large FPN + RoI Align) & DenseNet-121
+# A study of Strawberry Maturity Classification Using Improved Faster R-CNN
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.1+-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
@@ -14,7 +12,7 @@
 
 ---
 
-## 📄 논문 정보 (Paper Reference)
+## 논문 정보 (Paper Reference)
 - **제목**: A study of Strawberry Maturity Classification Using Improved Faster R-CNN
 - **저자**: Taewook Kim, Heejun Youn, Seunghyun Lee, Soonchul Kwon (Kwangwoon University)
 - **학술지**: *International Journal of Internet, Broadcasting and Communication (IJIBC)*, Vol. 16, No. 4, pp. 133–140, 2024
@@ -32,7 +30,7 @@
 
 ---
 
-## 📌 논문 구현 핵심 특징
+## 논문 구현 특징 정리
 1. **Improved Faster R-CNN 기반 1단계 딸기 탐지 (`models.py`, `train_detection.py`)**:
    - 무거운 ResNet 계열 대신 **MobileNetV3-Large FPN** 백본과 **MultiScaleRoIAlign**을 적용해 추론 속도와 작은 객체(꽃·어린 딸기) 탐지 정밀도를 동시에 확보.
    - 1단계에서는 모든 성숙도를 단일 클래스(`strawberry`)로 통합 탐지해 바운딩 박스 회귀 정확도에 집중.
@@ -52,7 +50,7 @@
 
 ---
 
-## 🚀 1. 로컬 개발 환경 및 실행 가이드
+## 1. 로컬 개발 환경 및 실행 가이드
 
 ### 1.1. 가상환경 활성화
 ```bash
@@ -103,24 +101,7 @@ python main.py evaluate \
 ```
 - 저장된 학습/평가 로그만으로 리포트만 다시 생성하려면 `python main.py report --checkpoint_dir checkpoints --no_xlsx`를 실행합니다.
 
-### 1.6. 단일 이미지 추론 및 결과 시각화
-```bash
-python main.py inference \
-  --image sample.jpg \
-  --det_weights checkpoints/best_detection_model.pth \
-  --cls_weights checkpoints/best_classification_model.pth \
-  --output result.jpg
-```
-
-### 1.7. 단위/회귀 테스트 실행 (6개 테스트 검증)
-```bash
-python -m unittest test_regressions -v
-```
-- **테스트 커버리지**: `small g` 라벨 매핑 및 경계 밖 박스 클리핑, 101-point AP 엣지 케이스, 샘플 가중 그래디언트 누적 정확성, 추론 시 원본 픽셀 크롭 무오염, 더미 픽스처 기반 탐지·분류 학습/평가 완주, 8×8 공간 혼동행렬 집계 검증.
-
----
-
-## 📊 2. 데이터셋 출처·구성 및 재현 검증 성능
+## 2. 데이터셋 출처·구성 및 재현 검증 성능
 
 ### 2.1. 데이터셋 출처 (Dataset Source)
 - **데이터셋명**: Dataset for *"Predicting the growth trajectory and yield of greenhouse strawberries based on knowledge-guided computer vision"* (`KGCV_Strawberry`)
@@ -153,7 +134,7 @@ python -m unittest test_regressions -v
 
 ---
 
-## 📂 3. 파이썬 코드 구조 및 주요 CLI 커맨드
+## 3. 파이썬 코드 구조 및 주요 CLI 커맨드
 
 ### 3.1. 파이썬 모듈 구성
 | 파일 경로 | 역할 설명 | 비고 |
